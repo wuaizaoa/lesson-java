@@ -89,7 +89,8 @@ public class GamePanel extends JPanel implements KeyListener {
                 // 每隔50个px绘制一个背景草坪图像，因为图像的大小是50*50
                 g.drawImage(bases[0], x * 50, y * 50, this);
                 // 判断当前坐标点是否是盒子
-                if (map[y][x] instanceof Box box) {
+                if (map[y][x] instanceof Box) {
+                    Box box = (Box) map[y][x];
                     // 画白箱子
                     if ( box.getContains() == 2) {
                         g.drawImage(bases[3], x * 50, y * 50, this);
@@ -103,7 +104,13 @@ public class GamePanel extends JPanel implements KeyListener {
                 }
                 // 画人物、箱子和草地以外的所有元素
                 if (map[y][x] instanceof Integer){
-                    g.drawImage(bases[(Integer) map[y][x]], x * 50, y * 50, this);
+                    Integer i = (Integer )map[y][x];
+                    if(i == 3||i==9||i==5||i==6||i==7||i==8){
+                        System.out.println("未完全对象化");
+                    }else{
+                        g.drawImage(bases[(Integer) map[y][x]], x * 50, y * 50, this);
+                    }
+
                 }
             }
         }

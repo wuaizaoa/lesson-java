@@ -233,11 +233,14 @@ public class MapData {
         // showMymap();
 
         // 遍历boxList列表，尝试找到匹配给定坐标x和y的Box对象
-        for (Box b : boxList) {
+       /* for (Box b : boxList) {
             // 如果当前Box对象匹配给定的坐标，则返回该Box对象
             if (b.match(x, y)) {
                 return b;
             }
+        }*/
+        if (map[y][x] instanceof Box){
+            return (Box) map[y][x];
         }
         // 如果没有找到匹配的Box对象，返回null
         return null;
