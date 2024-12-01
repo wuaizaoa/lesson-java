@@ -103,7 +103,8 @@ public class Man {
         Object obj = getDirectObj(dire, 1);
         // 3 是箱子， 9 是有金子的箱子
 //        if (obj == 3 || obj == 9) {
-        if (obj instanceof Integer && ((Integer) obj == 3 || (Integer) obj == 9)) {
+//        if (obj instanceof Integer && ((Integer) obj == 3 || (Integer) obj == 9)) {
+        if (obj instanceof Box){
             return Way.Push;
         } else {
             return Way.Move;
