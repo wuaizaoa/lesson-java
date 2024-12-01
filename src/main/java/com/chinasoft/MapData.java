@@ -10,7 +10,7 @@ import java.util.List;
 public class MapData {
     public final static int WIDTH = 20;
     public static final int MAX_LEVEL = 50;
-    private int[][] map = new int[WIDTH][WIDTH];
+    private Object[][] map = new Object[WIDTH][WIDTH];
     private int level;
     private Man man;
     private List<Box> boxList = new ArrayList<Box>();
@@ -54,11 +54,11 @@ public class MapData {
         return true;
     }
 
-    public int[][] getMap() {
+    public Object[][] getMap() {
         return map;
     }
 
-    public void setMap(int[][] map) {
+    public void setMap(Object[][] map) {
         this.map = map;
     }
 
@@ -76,13 +76,15 @@ public class MapData {
         for (int i = 0; i < WIDTH; i++) {
             for (int j = 0; j < WIDTH; j++) {
                 // 检查当前位置是否为人（用数字5表示）
-                if (map[i][j] == 5) {
+//                if (map[i][j] == 5) {
+                if (map[i][j] instanceof Integer && (Integer)map[i][j] == 5){
                     Man man = new Man();
                     man.setManX(j);
                     man.setManY(i);
                     // 将地图信息设置到人对象中
                     man.setMap(map);
                     man.setData(this);
+                    map[i][j] = man;
                     // 找到了人
                     return man;
                 }
@@ -161,15 +163,19 @@ public class MapData {
         for (int i = 0; i < WIDTH; i++) {
             for (int j = 0; j < WIDTH; j++) {
                 // 当地图单元的值为3时，创建一个包含类型为2的盒子，并将其添加到列表中
-                if (map[i][j] == 3) {
+//                if (map[i][j] == 3) {
+                if (map[i][j] != null && map[i][j] instanceof Integer && (Integer)map[i][j] == 3){
                     Box box = new Box(j, i, map);
                     box.setContains(2);
+                    map[i][j] = box;
                     boxList.add(box);
                 }
                 // 当地图单元的值为9时，创建一个包含类型为4的盒子，并将其添加到列表中
-                if (map[i][j] == 9) {
+//                if (map[i][j] == 9) {
+                if (map[i][j] != null && map[i][j] instanceof Integer && (Integer)map[i][j] == 9){
                     Box box = new Box(j, i, map);
                     box.setContains(4);
+                    map[i][j] = box;
                     boxList.add(box);
                 }
             }

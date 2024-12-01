@@ -81,30 +81,32 @@ public class GamePanel extends JPanel implements KeyListener {
      * @param g Graphics对象，用于绘制图形和图像
      */
     public void paint(Graphics g) {
-        int[][] map = data.getMap();
+        Object[][] map = data.getMap();
         // 遍历二维数组，绘制基础图形或图像
         for (int y = 0; y < data.WIDTH; y++) {
             for (int x = 0; x < data.WIDTH; x++) {
                 // 在每个坐标点上绘制图像，图像来自bases数组的第一个元素
                 // 每隔50个px绘制一个背景草坪图像，因为图像的大小是50*50
-                int id = map[y][x];
-                switch (id) {
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                        g.drawImage(bases[0], x * 50, y * 50, this);
-                    default:
-                        g.drawImage(bases[id], x * 50, y * 50, this);
-                        break;
-
+                g.drawImage(bases[0], x * 50, y * 50, this);
+                // 判断当前坐标点是否是盒子
+                if (map[y][x] instanceof Box box) {
+                    // 画白箱子
+                    if ((Integer) box.getContains() == 2) {
+                        g.drawImage(bases[3], x * 50, y * 50, this);
+                    } else if ((Integer) box.getContains() == 4) {
+                        g.drawImage(bases[9], x * 50, y * 50, this);
+                    }
                 }
-                // observer:this 是什么意思？
+                // 判断当前坐标点是否是玩家
+                if (map[y][x] instanceof Man) {
+                    g.drawImage(bases[5], x * 50, y * 50, this);
+                }
+                // 画人物、箱子和草地以外的所有元素
+                if (map[y][x] instanceof Integer){
+                    g.drawImage(bases[(Integer) map[y][x]], x * 50, y * 50, this);
+                }
             }
         }
-
-        // g.drawLine(10, 10, 200, 200);
     }
 
 

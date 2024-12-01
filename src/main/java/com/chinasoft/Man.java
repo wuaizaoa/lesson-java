@@ -11,7 +11,7 @@ public class Man {
     // 主角的坐标
     private int manX, manY;
     // 地图数组，表示游戏地图
-    private int[][] map;
+    private Object[][] map;
     // 主角背景，用于记录主角移动前的位置状态
     private int manBk = 2;
 
@@ -71,14 +71,15 @@ public class Man {
      */
     private boolean canPush(Direction d) {
         // 获取指定方向和距离上的对象
-        Integer obj = getDirectObj(d, 2);
+        Object obj = getDirectObj(d, 2);
         // 如果对象为空，则不能推送
         if (obj == null) {
             return false;
         }
 
         // 如果对象为2或4，则可以推送
-        if (obj == 2 || obj == 4) {
+//        if (obj == 2 || obj == 4) {
+        if (obj instanceof Integer && ((Integer) obj == 2 || (Integer)obj == 4)){
             return true;
         } else {
             // 如果对象不是2或4，则不能推送
@@ -99,9 +100,10 @@ public class Man {
      */
     private Way pushOrMove(Direction dire) {
         // 获取当前方向上的对象标识，参数 1 表示检查相邻的下一个位置
-        Integer obj = getDirectObj(dire, 1);
+        Object obj = getDirectObj(dire, 1);
         // 3 是箱子， 9 是有金子的箱子
-        if (obj == 3 || obj == 9) {
+//        if (obj == 3 || obj == 9) {
+        if (obj instanceof Integer && ((Integer) obj == 3 || (Integer) obj == 9)) {
             return Way.Push;
         } else {
             return Way.Move;
@@ -119,9 +121,12 @@ public class Man {
      */
     private boolean canMove(Direction d) {
         // 获取指定方向上的对象
-        Integer obj = getDirectObj(d, 1);
+        Object obj = getDirectObj(d, 1);
         // 如果目标位置的对象为1或为空，则不可以移动
-        if (obj == 1 || obj == null) {
+        if (obj == null){
+            return false;
+        }
+        if (obj instanceof Integer && (Integer) obj == 1) {
             return false;
         } else {
             // 否则，表示可以移动
@@ -138,7 +143,7 @@ public class Man {
      * @param num 从当前位置沿指定方向移动的格数,默认为1，
      * @return 目标位置上的对象，如果目标位置超出地图边界或者是碰到障碍物则返回null
      */
-    public Integer getDirectObj(Direction d, int num) {
+    public Object getDirectObj(Direction d, int num) {
         // 当前位置的横坐标和纵坐标
         int x = manX;
         int y = manY;
@@ -192,23 +197,32 @@ public class Man {
                 // 坐标移动
                 manX++;
                 // 备份目标位置
-                manBk = map[manY][manX];
+//                manBk = map[manY][manX];
+                if (map[manY][manX] instanceof Integer){
+                    manBk = (Integer)map[manY][manX];
+                }
                 // 人移动
                 map[manY][manX] = 7;
                 break;
             case Up:
                 manY--;
-                manBk = map[manY][manX];
+                if (map[manY][manX] instanceof Integer){
+                    manBk = (Integer)map[manY][manX];
+                }
                 map[manY][manX] = 8;
                 break;
             case Down:
                 manY++;
-                manBk = map[manY][manX];
+                if (map[manY][manX] instanceof Integer){
+                    manBk = (Integer) map[manY][manX];
+                }
                 map[manY][manX] = 5;
                 break;
             case Left:
                 manX--;
-                manBk = map[manY][manX];
+                if (map[manY][manX] instanceof Integer){
+                    manBk = (Integer) map[manY][manX];
+                }
                 map[manY][manX] = 6;
                 break;
             default:

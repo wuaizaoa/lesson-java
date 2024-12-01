@@ -3,10 +3,10 @@ package com.chinasoft;
 public class Box {
     private int x;
     private int y;
-    private int[][] map;
+    private Object[][] map;
     private int contains = 2;
 
-    public Box(int x, int y, int[][] map) {
+    public Box(int x, int y, Object[][] map) {
         this.x = x;
         this.y = y;
         this.map = map;
@@ -37,11 +37,11 @@ public class Box {
         this.y = y;
     }
 
-    public int[][] getMap() {
+    public Object[][] getMap() {
         return map;
     }
 
-    public void setMap(int[][] map) {
+    public void setMap(Object[][] map) {
         this.map = map;
     }
 
@@ -65,25 +65,35 @@ public class Box {
             case Right:
                 // 将当前位置的状态保存到地图中，获取右侧位置的状态到contains，并向右移动
                 map[y][x] = contains;
-                contains = map[y][x + 1];
+                if (map[y][x + 1] instanceof Integer){
+                    contains = (Integer) map[y][x + 1];
+                }
+
                 x++;
                 break;
             case Left:
                 // 将当前位置的状态保存到地图中，获取左侧位置的状态到contains，并向左移动
                 map[y][x] = contains;
-                contains = map[y][x - 1];
+                if (map[y][x - 1] instanceof Integer){
+                    contains = (Integer) map[y][x - 1];
+                }
+
                 x--;
                 break;
             case Down:
                 // 将当前位置的状态保存到地图中，获取下方位置的状态到contains，并向下移动
                 map[y][x] = contains;
-                contains = map[y + 1][x];
+                if (map[y + 1][x] instanceof Integer){
+                    contains = (Integer) map[y + 1][x];
+                }
                 y++;
                 break;
             case Up:
                 // 将当前位置的状态保存到地图中，获取上方位置的状态到contains，并向上移动
                 map[y][x] = contains;
-                contains = map[y - 1][x];
+                if (map[y - 1][x] instanceof Integer){
+                    contains = (Integer) map[y - 1][x];
+                }
                 y--;
                 break;
             default:
