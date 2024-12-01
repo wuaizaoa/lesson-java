@@ -91,9 +91,9 @@ public class GamePanel extends JPanel implements KeyListener {
                 // 判断当前坐标点是否是盒子
                 if (map[y][x] instanceof Box box) {
                     // 画白箱子
-                    if ((Integer) box.getContains() == 2) {
+                    if ( box.getContains() == 2) {
                         g.drawImage(bases[3], x * 50, y * 50, this);
-                    } else if ((Integer) box.getContains() == 4) {
+                    } else if ( box.getContains() == 4) {
                         g.drawImage(bases[9], x * 50, y * 50, this);
                     }
                 }
