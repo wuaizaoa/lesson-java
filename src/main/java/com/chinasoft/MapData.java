@@ -13,7 +13,7 @@ public class MapData {
     private Object[][] map = new Object[WIDTH][WIDTH];
     private int level;
     private Man man;
-    private List<Box> boxList = new ArrayList<Box>();
+//    private List<Box> boxList = new ArrayList<Box>();
 
     public MapData() {
         level = 1;
@@ -35,13 +35,14 @@ public class MapData {
         man = getManFromMap(); // 从新地图中获取角色对象
         return true;
     }
+
     private void initMap() {
-		for (int i = 0; i < WIDTH; i++) {
-			for (int j = 0; j < WIDTH; j++) {
-				map[i][j] = 0;
-			}
-		}
-	}
+        for (int i = 0; i < WIDTH; i++) {
+            for (int j = 0; j < WIDTH; j++) {
+                map[i][j] = 0;
+            }
+        }
+    }
 
 
     public boolean nextLevel() {
@@ -77,8 +78,8 @@ public class MapData {
             for (int j = 0; j < WIDTH; j++) {
                 // 检查当前位置是否为人（用数字5表示）
 //                if (map[i][j] == 5) {
-                if (map[i][j] instanceof Integer && (Integer)map[i][j] == 5){
-                    Man man = new Man(j,i,5);
+                if (map[i][j] instanceof Integer && (Integer) map[i][j] == 5) {
+                    Man man = new Man(j, i, 5);
                     // 将地图信息设置到人对象中
                     man.setMap(map);
                     man.setData(this);
@@ -108,7 +109,7 @@ public class MapData {
      * @param level 关卡号，用于指定要加载的地图文件
      */
     public void loadMap(int level) {
-        FileReader fr = null;
+        FileReader fr;
         BufferedReader reader = null;
         initMap();
         try {
@@ -116,7 +117,7 @@ public class MapData {
             fr = new FileReader(GamePanel.class.getResource("/maps/" + level + ".map").getPath());
             // 创建BufferedReader对象，用于提高读取效率
             reader = new BufferedReader(fr);
-            String line = null;
+            String line;
             int i = 0;
             // 循环读取地图文件的每一行
             while ((line = reader.readLine()) != null) {
@@ -155,26 +156,28 @@ public class MapData {
      */
     private void initBoxes() {
         // 清空盒子列表，以便重新初始化
-        boxList.clear();
+//        boxList.clear();
 
         // 遍历地图的每个单元
         for (int i = 0; i < WIDTH; i++) {
             for (int j = 0; j < WIDTH; j++) {
                 // 当地图单元的值为3时，创建一个包含类型为2的盒子，并将其添加到列表中
 //                if (map[i][j] == 3) {
-                if (map[i][j] != null && map[i][j] instanceof Integer && (Integer)map[i][j] == 3){
+                if (map[i][j] != null && map[i][j] instanceof Integer && (Integer) map[i][j] == 3) {
                     Box box = new Box(j, i, map);
+                    // 设置盒子类型为白箱子，contains备份的是草地
                     box.setContains(2);
+                    // 添加盒子对象进对应位置
                     map[i][j] = box;
-                    boxList.add(box);
+//                    boxList.add(box);
                 }
                 // 当地图单元的值为9时，创建一个包含类型为4的盒子，并将其添加到列表中
 //                if (map[i][j] == 9) {
-                if (map[i][j] != null && map[i][j] instanceof Integer && (Integer)map[i][j] == 9){
+                if (map[i][j] != null && map[i][j] instanceof Integer && (Integer) map[i][j] == 9) {
                     Box box = new Box(j, i, map);
                     box.setContains(4);
                     map[i][j] = box;
-                    boxList.add(box);
+//                    boxList.add(box);
                 }
             }
         }
@@ -237,7 +240,7 @@ public class MapData {
                 return b;
             }
         }*/
-        if (map[y][x] instanceof Box){
+        if (map[y][x] instanceof Box) {
             return (Box) map[y][x];
         }
         // 如果没有找到匹配的Box对象，返回null
@@ -266,8 +269,8 @@ public class MapData {
         }*/
         for (int i = 0; i < WIDTH; i++) {
             for (int j = 0; j < WIDTH; j++) {
-                if(map[j][i] instanceof Box ){
-                    Box b = (Box)map[j][i];
+                if (map[j][i] instanceof Box) {
+                    Box b = (Box) map[j][i];
                     if (!b.isOk()) {
                         winFlag = false;
                         return winFlag;
@@ -275,9 +278,6 @@ public class MapData {
                 }
             }
         }
-
-
-
         // 如果所有盒子状态都是“Ok”，则返回 true，表示玩家获胜
         return winFlag;
     }

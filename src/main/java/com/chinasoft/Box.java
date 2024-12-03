@@ -74,20 +74,16 @@ public class Box {
                 if (map[y][x + 1] instanceof Integer){
                     contains = (Integer) map[y][x + 1];
                 }
-
                 x++;
                 break;
             case Left:
-                // 将当前位置的状态保存到地图中，获取左侧位置的状态到contains，并向左移动
                 map[y][x] = contains;
                 if (map[y][x - 1] instanceof Integer){
                     contains = (Integer) map[y][x - 1];
                 }
-
                 x--;
                 break;
             case Down:
-                // 将当前位置的状态保存到地图中，获取下方位置的状态到contains，并向下移动
                 map[y][x] = contains;
                 if (map[y + 1][x] instanceof Integer){
                     contains = (Integer) map[y + 1][x];
@@ -95,7 +91,6 @@ public class Box {
                 y++;
                 break;
             case Up:
-                // 将当前位置的状态保存到地图中，获取上方位置的状态到contains，并向上移动
                 map[y][x] = contains;
                 if (map[y - 1][x] instanceof Integer){
                     contains = (Integer) map[y - 1][x];

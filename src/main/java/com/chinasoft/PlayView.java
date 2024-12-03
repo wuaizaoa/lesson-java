@@ -85,13 +85,6 @@ public class PlayView extends JFrame {
         ButtonMenu.LastButtonAdapter lastButtonAdapter = buttonMenu.new LastButtonAdapter(bgPanel);
         final_guanka_button.addMouseListener(lastButtonAdapter);
 
-        // 音乐
-        JButton music_button = new JButton("音乐");
-        music_button.setBounds(40, 700, 100, 30);
-        music_button.setFont(new Font("微软雅黑", Font.BOLD, 20));
-        buttonPanel.add(music_button);
-        // 鼠标监听未实现
-
         // 退出
         JButton exit_button = new JButton("退出");
         exit_button.setBounds(40, 800, 100, 30);
@@ -99,6 +92,22 @@ public class PlayView extends JFrame {
         buttonPanel.add(exit_button);
         ButtonMenu.ExitButtonAdapter exitButtonAdapter = buttonMenu.new ExitButtonAdapter();
         exit_button.addMouseListener(exitButtonAdapter);
+
+        // 音乐
+        JButton music_button = new JButton("音乐");
+        music_button.setBounds(40, 700, 100, 30);
+        music_button.setFont(new Font("微软雅黑", Font.BOLD, 20));
+        buttonPanel.add(music_button);
+        ButtonMenu.MusicButtonAdapter musicButtonAdapter = buttonMenu.new MusicButtonAdapter(bgPanel);
+        music_button.addMouseListener(musicButtonAdapter);
+
+//        // 退出
+//        JButton exit_button = new JButton("退出");
+//        exit_button.setBounds(40, 800, 100, 30);
+//        exit_button.setFont(new Font("微软雅黑", Font.BOLD, 20));
+//        buttonPanel.add(exit_button);
+//        ButtonMenu.ExitButtonAdapter exitButtonAdapter = buttonMenu.new ExitButtonAdapter();
+//        exit_button.addMouseListener(exitButtonAdapter);
 
     }
 

@@ -20,7 +20,7 @@ public class Man {
 
     private int type;
 
-    public Man(int x,int y,int type){
+    public Man(int x, int y, int type) {
         this.manX = x;
         this.manY = y;
         this.type = type;
@@ -57,15 +57,13 @@ public class Man {
      * @param d 推动的方向，属于Direction枚举类型
      */
     private void realPush(Direction d) {
-        // 检查是否可以向指定方向推动箱子
-        if (canPush(d)) {
-            // 获取指定方向的箱子
-            Box box = data.getBoxByDirection(d);
-            // 移动箱子
-            box.move(d);
-            // 更新玩家位置
-            this.realMove(d);
-        }
+        // 获取指定方向的箱子
+        Box box = data.getBoxByDirection(d);
+        // 移动箱子
+        box.move(d);
+        // 更新玩家位置
+        this.realMove(d);
+
     }
 
 
@@ -77,7 +75,7 @@ public class Man {
      * @return 如果可以推送返回true，否则返回false
      */
     private boolean canPush(Direction d) {
-        // 获取指定方向和距离上的对象
+        // 获取指定方向和距离上的对象（箱子后的对象）
         Object obj = getDirectObj(d, 2);
         // 如果对象为空，则不能推送
         if (obj == null) {
@@ -86,7 +84,7 @@ public class Man {
 
         // 如果对象为2或4，则可以推送
 //        if (obj == 2 || obj == 4) {
-        if (obj instanceof Integer && ((Integer) obj == 2 || (Integer)obj == 4)){
+        if (obj instanceof Integer && ((Integer) obj == 2 || (Integer) obj == 4)) {
             return true;
         } else {
             // 如果对象不是2或4，则不能推送
@@ -111,7 +109,7 @@ public class Man {
         // 3 是箱子， 9 是有金子的箱子
 //        if (obj == 3 || obj == 9) {
 //        if (obj instanceof Integer && ((Integer) obj == 3 || (Integer) obj == 9)) {
-        if (obj instanceof Box){
+        if (obj instanceof Box) {
             return Way.Push;
         } else {
             return Way.Move;
@@ -131,7 +129,7 @@ public class Man {
         // 获取指定方向上的对象
         Object obj = getDirectObj(d, 1);
         // 如果目标位置的对象为1或为空，则不可以移动
-        if (obj == null){
+        if (obj == null) {
             return false;
         }
         if (obj instanceof Integer && (Integer) obj == 1) {
@@ -206,35 +204,35 @@ public class Man {
                 manX++;
                 // 备份目标位置
 //                manBk = map[manY][manX];
-                if (map[manY][manX] instanceof Integer){
-                    manBk = (Integer)map[manY][manX];
+                if (map[manY][manX] instanceof Integer) {
+                    manBk = (Integer) map[manY][manX];
                 }
-                Man man7 = new Man(manX,manY,7);
-                // 人移动
+                // 移动后重新创建新的玩家对象，因为202行代码把人的对象覆盖成了整型
+                Man man7 = new Man(manX, manY, 7);
                 map[manY][manX] = man7;
                 break;
             case Up:
                 manY--;
-                if (map[manY][manX] instanceof Integer){
-                    manBk = (Integer)map[manY][manX];
+                if (map[manY][manX] instanceof Integer) {
+                    manBk = (Integer) map[manY][manX];
                 }
-                Man man8 = new Man(manX,manY,8);
+                Man man8 = new Man(manX, manY, 8);
                 map[manY][manX] = man8;
                 break;
             case Down:
                 manY++;
-                if (map[manY][manX] instanceof Integer){
+                if (map[manY][manX] instanceof Integer) {
                     manBk = (Integer) map[manY][manX];
                 }
-                Man man5 = new Man(manX,manY,5);
+                Man man5 = new Man(manX, manY, 5);
                 map[manY][manX] = man5;
                 break;
             case Left:
                 manX--;
-                if (map[manY][manX] instanceof Integer){
+                if (map[manY][manX] instanceof Integer) {
                     manBk = (Integer) map[manY][manX];
                 }
-                Man man6 = new Man(manX,manY,6);
+                Man man6 = new Man(manX, manY, 6);
                 map[manY][manX] = man6;
                 break;
             default:

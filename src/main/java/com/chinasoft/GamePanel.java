@@ -101,6 +101,7 @@ public class GamePanel extends JPanel implements KeyListener {
                 // 判断当前坐标点是否是玩家
                 if (map[y][x] instanceof Man) {
                     Man man = (Man)map[y][x];
+                    // 根据type来确定朝向，应该画哪种人物图像
                     g.drawImage(bases[man.getType()], x * 50, y * 50, this);
                 }
 

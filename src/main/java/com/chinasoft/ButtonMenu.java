@@ -3,6 +3,12 @@ package com.chinasoft;
 import javax.swing.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.net.URL;
+
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.application.Platform;
+import javafx.embed.swing.JFXPanel;
 
 public class ButtonMenu {
 
@@ -131,6 +137,33 @@ public class ButtonMenu {
             int level = game.getData().getLevel();
             if (level < MapData.MAX_LEVEL) {
                 game.initLevel(MapData.MAX_LEVEL);
+            }
+            game.requestFocusWindow();
+        }
+    }
+
+    public class MusicButtonAdapter extends MouseAdapter {
+        private GamePanel game;
+        private MediaPlayer player;
+        boolean isPlay = false;
+
+        public MusicButtonAdapter(GamePanel game) {
+            this.game = game;
+            new JFXPanel();
+        }
+
+        public void mouseClicked(MouseEvent e) {
+            if (isPlay == true) {
+                Platform.runLater(() -> player.pause());
+                isPlay = false;
+            } else {
+                URL music = getClass().getResource("/music/wait.wav");
+                if (music != null) {
+                    Media media = new Media(music.toString());
+                    MediaPlayer player = new MediaPlayer(media);
+                    Platform.runLater(() -> player.play());
+                    isPlay = true;
+                } else System.out.println("播放失败");
             }
             game.requestFocusWindow();
         }
