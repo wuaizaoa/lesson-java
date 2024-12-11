@@ -1,11 +1,12 @@
-package com.chinasoft;
+package com.chinasoft.obj;
+
+import com.chinasoft.enumdef.Direction;
+import com.chinasoft.ui.GamePanel;
 
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class MapData {
     public final static int WIDTH = 20;

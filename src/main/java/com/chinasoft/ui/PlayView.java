@@ -1,4 +1,6 @@
-package com.chinasoft;
+package com.chinasoft.ui;
+
+import com.chinasoft.listener.ButtonMenu;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

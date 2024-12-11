@@ -1,4 +1,6 @@
-package com.chinasoft;
+package com.chinasoft.obj;
+
+import com.chinasoft.enumdef.Direction;
 
 public class Box {
     private int x;

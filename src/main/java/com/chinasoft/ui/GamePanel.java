@@ -1,4 +1,4 @@
-package com.chinasoft;
+package com.chinasoft.ui;
 
 import javax.swing.*;
 import javax.swing.plaf.FontUIResource;
@@ -6,6 +6,10 @@ import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
+import com.chinasoft.obj.Box;
+import com.chinasoft.obj.Man;
+import com.chinasoft.obj.MapData;
+import com.chinasoft.enumdef.Direction;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

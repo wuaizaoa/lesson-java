@@ -1,5 +1,7 @@
-package com.chinasoft;
+package com.chinasoft.obj;
 
+import com.chinasoft.enumdef.Direction;
+import com.chinasoft.enumdef.Way;
 import lombok.Data;
 
 /**
