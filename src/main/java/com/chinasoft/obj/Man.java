@@ -38,6 +38,19 @@ public class Man {
      *
      * @param d 移动的方向，是一个枚举类型，值包括上、下、左、右等
      */
+//    public void move(Direction d) {
+//        Way way = pushOrMove(d);
+//        System.out.println("way is " + way);
+//        if (way == Way.Move) {
+//            if (canMove(d)) {
+//                realMove(d);
+//            }
+//        } else {
+//            if (canPush(d)) {
+//                realPush(d);
+//            }
+//        }
+//    }
     public void move(Direction d) {
         Way way = pushOrMove(d);
         System.out.println("way is " + way);
@@ -46,9 +59,21 @@ public class Man {
                 realMove(d);
             }
         } else {
-            if (canPush(d)) {
-                realPush(d);
+            // 判断是箱子组还是箱子
+            if (data.isPushGroup(d)) {
+                System.out.println("box group move");
+                BoxGroup group = data.getGroup();
+                group.init(this, d);
+                if (group.canMove(d)) {
+                    group.move(d);
+                    realMove(d);
+                }
+            } else {
+                if (canPush(d)) {
+                    realPush(d);
+                }
             }
+
         }
     }
 
@@ -60,13 +85,13 @@ public class Man {
      */
     private void realPush(Direction d) {
         // 获取指定方向的箱子
-        Box box = data.getBoxByDirection(d);
+        Box box = this.getNextBox(d);
         // 移动箱子
         box.move(d);
         // 更新玩家位置
         this.realMove(d);
-
     }
+
 
 
     /**
@@ -78,7 +103,8 @@ public class Man {
      */
     private boolean canPush(Direction d) {
         // 获取指定方向和距离上的对象（箱子后的对象）
-        Object obj = getDirectObj(d, 2);
+//        Object obj = getDirectObj(d, 2);
+        Object obj = getNextBox(d).getNextCode(d);
         // 如果对象为空，则不能推送
         if (obj == null) {
             return false;
@@ -95,6 +121,7 @@ public class Man {
     }
 
 
+
     /**
      * 根据指定方向判断是推箱子还是移动
      * <p>
@@ -107,16 +134,19 @@ public class Man {
      */
     private Way pushOrMove(Direction dire) {
         // 获取当前方向上的对象标识，参数 1 表示检查相邻的下一个位置
-        Object obj = getDirectObj(dire, 1);
+//        Object obj = getDirectObj(dire, 1);
         // 3 是箱子， 9 是有金子的箱子
-//        if (obj == 3 || obj == 9) {
-//        if (obj instanceof Integer && ((Integer) obj == 3 || (Integer) obj == 9)) {
-        if (obj instanceof Box) {
+        // 根据对象标识判断是否需要推箱子
+        // 注意：此处的判断逻辑已更新为调用 getNextBox 方法，以适应游戏逻辑的变化
+        if (this.getNextBox(dire) != null) {
+            // 如果检测到箱子，则返回 Push 表示推箱子
             return Way.Push;
         } else {
+            // 如果没有检测到箱子，则返回 Move 表示移动
             return Way.Move;
         }
     }
+
 
 
     /**
@@ -241,5 +271,13 @@ public class Man {
                 System.out.println("unknown direction in realMove " + d);
                 break;
         }
+    }
+
+    public Object getNextCode(Direction dr) {
+        return data.getNextCode(this, dr);
+    }
+
+    public Box getNextBox(Direction dr) {
+        return data.getNextBox(this, dr);
     }
 }

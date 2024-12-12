@@ -1,23 +1,28 @@
 package com.chinasoft.obj;
 
 import com.chinasoft.enumdef.Direction;
+import lombok.Data;
 
+@Data
 public class Box {
     private int x;
     private int y;
     private Object[][] map;
     private int contains = 2;
+    MapData data;
 
-    public Box(int x, int y, Object[][] map) {
+    public Box(int x, int y, Object[][] map, MapData data) {
         this.x = x;
         this.y = y;
         this.map = map;
+        this.data = data;
     }
 
-    public Box(int x,int y ,int type) {
+    public Box(int x, int y, int type, MapData data) {
         this.x = x;
         this.y = y;
         this.contains = type;
+        this.data = data;
     }
 
     public boolean match(int x, int y) {
@@ -29,37 +34,7 @@ public class Box {
 
     }
 
-    public int getX() {
-        return x;
-    }
 
-    public void setX(int x) {
-        this.x = x;
-    }
-
-    public int getY() {
-        return y;
-    }
-
-    public void setY(int y) {
-        this.y = y;
-    }
-
-    public Object[][] getMap() {
-        return map;
-    }
-
-    public void setMap(Object[][] map) {
-        this.map = map;
-    }
-
-    public int getContains() {
-        return contains;
-    }
-
-    public void setContains(int contains) {
-        this.contains = contains;
-    }
 
     /**
      * 根据指定方向移动盒子
@@ -73,28 +48,28 @@ public class Box {
             case Right:
                 // 将当前位置的状态保存到地图中，获取右侧位置的状态到contains，并向右移动
                 map[y][x] = contains;
-                if (map[y][x + 1] instanceof Integer){
+                if (map[y][x + 1] instanceof Integer) {
                     contains = (Integer) map[y][x + 1];
                 }
                 x++;
                 break;
             case Left:
                 map[y][x] = contains;
-                if (map[y][x - 1] instanceof Integer){
+                if (map[y][x - 1] instanceof Integer) {
                     contains = (Integer) map[y][x - 1];
                 }
                 x--;
                 break;
             case Down:
                 map[y][x] = contains;
-                if (map[y + 1][x] instanceof Integer){
+                if (map[y + 1][x] instanceof Integer) {
                     contains = (Integer) map[y + 1][x];
                 }
                 y++;
                 break;
             case Up:
                 map[y][x] = contains;
-                if (map[y - 1][x] instanceof Integer){
+                if (map[y - 1][x] instanceof Integer) {
                     contains = (Integer) map[y - 1][x];
                 }
                 y--;
@@ -106,11 +81,11 @@ public class Box {
         }
         // 移动后，根据新位置是否合法，更新地图状态
         if (isOk()) {
-            Box box9 = new Box(x,y,4);
+            Box box9 = new Box(x, y, 4, data);
             box9.setMap(this.map);
             map[y][x] = box9;
         } else {
-            Box box3 = new Box(x,y,2);
+            Box box3 = new Box(x, y, 2, data);
             box3.setMap(this.map);
             map[y][x] = box3;
         }
@@ -131,6 +106,54 @@ public class Box {
             return true;
         }
         return false;
+    }
+
+    public Object getNextCode(Direction dr) {
+        int xx = x;
+        // 初始化yy为当前对象的y坐标
+        int yy = y;
+        // 根据指定方向更新xx或yy的值
+        switch (dr) {
+            case Right:
+                // 向右移动时，x坐标增加
+                xx++;
+                break;
+            case Left:
+                // 向左移动时，x坐标减少
+                xx--;
+                break;
+            case Down:
+                // 向下移动时，y坐标增加
+                yy++;
+                break;
+            case Up:
+                // 向上移动时，y坐标减少
+                yy--;
+                break;
+        }
+        // 调用data的getNextCode方法，传入当前对象和方向，返回计算得到的下一个代码值
+        return data.getNextCode(this, dr);
+    }
+
+    public Box getNextBox(Direction dr) {
+        int xx = x;
+        int yy = y;
+        switch (dr) {
+            case Right:
+                xx++;
+                break;
+            case Left:
+                xx--;
+                break;
+            case Down:
+                yy++;
+                break;
+            case Up:
+                yy--;
+                break;
+        }
+        System.out.println(" getNextBox 的" + data);
+        return data.findBox(xx, yy);
     }
 
 

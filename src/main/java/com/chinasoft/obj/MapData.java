@@ -8,12 +8,14 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
+
 public class MapData {
     public final static int WIDTH = 20;
     public static final int MAX_LEVEL = 50;
     private Object[][] map = new Object[WIDTH][WIDTH];
     private int level;
     private Man man;
+    BoxGroup group = new BoxGroup(this);
 //    private List<Box> boxList = new ArrayList<Box>();
 
     public MapData() {
@@ -165,33 +167,35 @@ public class MapData {
                 // 当地图单元的值为3时，创建一个包含类型为2的盒子，并将其添加到列表中
 //                if (map[i][j] == 3) {
                 if (map[i][j] != null && map[i][j] instanceof Integer && (Integer) map[i][j] == 3) {
-                    Box box = new Box(j, i, map);
+                    Box box = new Box(j, i, map, this);
                     // 设置盒子类型为白箱子，contains备份的是草地
                     box.setContains(2);
                     // 添加盒子对象进对应位置
                     map[i][j] = box;
+                    System.out.println("box的data " + box.getData());
 //                    boxList.add(box);
                 }
                 // 当地图单元的值为9时，创建一个包含类型为4的盒子，并将其添加到列表中
 //                if (map[i][j] == 9) {
                 if (map[i][j] != null && map[i][j] instanceof Integer && (Integer) map[i][j] == 9) {
-                    Box box = new Box(j, i, map);
+                    Box box = new Box(j, i, map, this);
                     box.setContains(4);
                     map[i][j] = box;
+                    System.out.println("box的data " + box.getData());
 //                    boxList.add(box);
                 }
             }
         }
     }
 
-    /**
+    /*/**
      * 根据指定方向获取箱子
      * 此方法用于计算在给定方向上，角色位置的相邻箱子的位置，并返回该箱子
      *
      * @param d 方向枚举，表示相对于角色的目标方向
      * @return 返回指定位置的箱子对象，如果没有箱子则返回null
      */
-    public Box getBoxByDirection(Direction d) {
+    /*public Box getBoxByDirection(Direction d) {
         // 获取角色的当前位置坐标
         int x = man.getManX();
         int y = man.getManY();
@@ -219,14 +223,16 @@ public class MapData {
 
         // 调用findBox方法，根据更新后的坐标找到并返回箱子对象
         return findBox(x, y);
-    }
+    }*/
 
 
     /**
      * 根据坐标查找对应的Box对象
-     * 遍历一个Box对象列表，尝试匹配给定坐标的Box对象
+     * //     * 遍历一个Box对象列表，尝试匹配给定坐标的Box对象
      * 如果找到匹配的Box对象，则返回该对象；如果没有找到匹配的，则返回null
      *
+     * @param x 横坐标
+     * @param y 纵坐标
      * @return 如果找到匹配的Box对象，则返回该对象；否则返回null
      */
     public Box findBox(int x, int y) {
@@ -235,18 +241,19 @@ public class MapData {
         // showMymap();
 
         // 遍历boxList列表，尝试找到匹配给定坐标x和y的Box对象
-       /* for (Box b : boxList) {
-            // 如果当前Box对象匹配给定的坐标，则返回该Box对象
-            if (b.match(x, y)) {
-                return b;
-            }
-        }*/
+   /* for (Box b : boxList) {
+        // 如果当前Box对象匹配给定的坐标，则返回该Box对象
+        if (b.match(x, y)) {
+            return b;
+        }
+    }*/
         if (map[y][x] instanceof Box) {
             return (Box) map[y][x];
         }
         // 如果没有找到匹配的Box对象，返回null
         return null;
     }
+
 
     /**
      * 判断游戏是否胜利
@@ -282,6 +289,106 @@ public class MapData {
         // 如果所有盒子状态都是“Ok”，则返回 true，表示玩家获胜
         return winFlag;
     }
+
+    /**
+     * 根据给定的对象和方向，获取下一个代码元素
+     * 此方法用于根据当前对象的位置和移动方向，计算并返回下一个位置的代码元素
+     * 它支持两种类型的对象：Man（人类）和Box（箱子），并根据方向更新它们的坐标
+     *
+     * @param obj 一个对象，可以是Man或Box类型，表示需要移动的对象
+     * @param dr  方向枚举，表示对象的移动方向
+     * @return 返回根据当前对象和方向计算得到的下一个代码元素
+     */
+    public Object getNextCode(Object obj, Direction dr) {
+        // 初始化坐标变量
+        int x = 0, y = 0;
+
+        // 判断对象类型并获取其坐标
+        if (obj instanceof Man) {
+            Man m = (Man) obj;
+            x = m.getManX();
+            y = m.getManY();
+        } else if (obj instanceof Box) {
+            Box b = (Box) obj;
+            x = b.getX();
+            y = b.getY();
+        }
+
+        // 根据方向更新坐标
+        switch (dr) {
+            case Up:
+                y--;
+                break;
+            case Down:
+                y++;
+                break;
+            case Left:
+                x--;
+                break;
+            case Right:
+                x++;
+                break;
+        }
+
+        // 返回更新坐标后的对象
+        return map[y][x];
+    }
+
+    /**
+     * 获取下一个盒子
+     * 根据当前对象的位置和指定的方向，计算并返回下一个位置的盒子
+     *
+     * @param obj 一个对象，可以是Man（人）或Box（盒子）
+     * @param dr 方向，表示obj要移动的方向
+     * @return 返回下一个位置的盒子
+     */
+    public Box getNextBox(Object obj, Direction dr) {
+        // 初始化坐标x和y
+        int x = 0, y = 0;
+
+        // 判断obj的类型，并获取其坐标
+        if (obj instanceof Man) {
+            Man m = (Man) obj;
+            x = m.getManX();
+            y = m.getManY();
+        } else if (obj instanceof Box) {
+            Box b = (Box) obj;
+            x = b.getX();
+            y = b.getY();
+        }
+
+        // 根据方向调整坐标
+        switch (dr) {
+            case Up:
+                y--;
+                break;
+            case Down:
+                y++;
+                break;
+            case Left:
+                x--;
+                break;
+            case Right:
+                x++;
+                break;
+        }
+
+        // 返回调整后坐标位置的盒子
+        return findBox(x, y);
+    }
+    public boolean isPushGroup(Direction dr) {
+        Box box1 = man.getNextBox(dr);
+        if (box1.getNextBox(dr) != null) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public BoxGroup getGroup() {
+        return group;
+    }
+
 
 
 }
