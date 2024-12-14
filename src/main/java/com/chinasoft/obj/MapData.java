@@ -376,14 +376,25 @@ public class MapData {
         // 返回调整后坐标位置的盒子
         return findBox(x, y);
     }
-    public boolean isPushGroup(Direction dr) {
+    /**
+     * 判断当前方向是否存在箱子或分组
+     * 此方法用于检查在指定方向上，是否存在连续的两个箱子，这通常用于游戏或类似场景中，以确定玩家是否能够推动箱子或进行其他操作
+     *
+     * @param dr 方向枚举，表示要检查的方向
+     * @return 如果在指定方向上存在连续的两个箱子，则返回true；否则返回false
+     */
+    public boolean isBoxOrGroup(Direction dr) {
+        // 获取当前方向上的下一个箱子
         Box box1 = man.getNextBox(dr);
+        // 检查在box1之后是否还有箱子，如果是，则表示存在连续的箱子，返回true
         if (box1.getNextBox(dr) != null) {
             return true;
         } else {
+            // 如果没有更多的箱子，则返回false
             return false;
         }
     }
+
 
     public BoxGroup getGroup() {
         return group;

@@ -2,8 +2,12 @@ package com.chinasoft.obj;
 
 import com.chinasoft.enumdef.Direction;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Setter
+@Getter
 public class Box {
     private int x;
     private int y;
@@ -81,13 +85,15 @@ public class Box {
         }
         // 移动后，根据新位置是否合法，更新地图状态
         if (isOk()) {
-            Box box9 = new Box(x, y, 4, data);
-            box9.setMap(this.map);
-            map[y][x] = box9;
+//            Box box9 = new Box(x, y, 4, data);
+//            box9.setMap(this.map);
+            this.contains=4;
+            map[y][x] = this;
         } else {
-            Box box3 = new Box(x, y, 2, data);
-            box3.setMap(this.map);
-            map[y][x] = box3;
+//            Box box3 = new Box(x, y, 2, data);
+//            box3.setMap(this.map);
+            this.contains=2;
+            map[y][x] = this;
         }
     }
 

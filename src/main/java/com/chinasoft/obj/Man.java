@@ -3,12 +3,17 @@ package com.chinasoft.obj;
 import com.chinasoft.enumdef.Direction;
 import com.chinasoft.enumdef.Way;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Man类代表游戏中的主角
  * 包含了主角的位置、地图信息以及移动方法
  */
-@Data
+@Setter
+@Getter
+@EqualsAndHashCode
 public class Man {
     // 主角的坐标
     private int manX, manY;
@@ -60,12 +65,16 @@ public class Man {
             }
         } else {
             // 判断是箱子组还是箱子
-            if (data.isPushGroup(d)) {
-                System.out.println("box group move");
+            if (data.isBoxOrGroup(d)) {
+                System.out.println("箱子组");
+                // 获取箱子组对象
                 BoxGroup group = data.getGroup();
+                // 初始化箱子组
                 group.init(this, d);
                 if (group.canMove(d)) {
+                    // 箱子组移动
                     group.move(d);
+                    // 人移动
                     realMove(d);
                 }
             } else {
@@ -159,11 +168,8 @@ public class Man {
      */
     private boolean canMove(Direction d) {
         // 获取指定方向上的对象
-        Object obj = getDirectObj(d, 1);
-        // 如果目标位置的对象为1或为空，则不可以移动
-        if (obj == null) {
-            return false;
-        }
+        Object obj = getNextCode(d);
+        // 如果目标位置的对象为1，则不可以移动
         if (obj instanceof Integer && (Integer) obj == 1) {
             return false;
         } else {
@@ -173,7 +179,8 @@ public class Man {
     }
 
 
-    /**
+
+    /*/**
      * 根据指定方向和距离获取目标位置上的对象
      * (在这里则体现为：看看前方一格有没有障碍物，还是前方一个是否是地图边界，还是可走路径)
      *
@@ -181,7 +188,7 @@ public class Man {
      * @param num 从当前位置沿指定方向移动的格数,默认为1，
      * @return 目标位置上的对象，如果目标位置超出地图边界或者是碰到障碍物则返回null
      */
-    public Object getDirectObj(Direction d, int num) {
+    /*public Object getDirectObj(Direction d, int num) {
         // 当前位置的横坐标和纵坐标
         int x = manX;
         int y = manY;
@@ -225,7 +232,7 @@ public class Man {
         }
         // 返回目标位置上的对象
         return map[y][x];
-    }
+    }*/
 
 
     private void realMove(Direction d) {
@@ -240,32 +247,38 @@ public class Man {
                     manBk = (Integer) map[manY][manX];
                 }
                 // 移动后重新创建新的玩家对象，因为202行代码把人的对象覆盖成了整型
-                Man man7 = new Man(manX, manY, 7);
-                map[manY][manX] = man7;
+//                Man man7 = new Man(manX, manY, 7);
+                this.type = 7;
+                map[manY][manX] = this;
                 break;
             case Up:
                 manY--;
                 if (map[manY][manX] instanceof Integer) {
                     manBk = (Integer) map[manY][manX];
                 }
-                Man man8 = new Man(manX, manY, 8);
-                map[manY][manX] = man8;
+//                Man man8 = new Man(manX, manY, 8);
+                this.type = 8;
+
+                map[manY][manX] = this;
                 break;
             case Down:
                 manY++;
                 if (map[manY][manX] instanceof Integer) {
                     manBk = (Integer) map[manY][manX];
                 }
-                Man man5 = new Man(manX, manY, 5);
-                map[manY][manX] = man5;
+//                Man man5 = new Man(manX, manY, 5);
+                this.type = 5;
+
+                map[manY][manX] = this;
                 break;
             case Left:
                 manX--;
                 if (map[manY][manX] instanceof Integer) {
                     manBk = (Integer) map[manY][manX];
                 }
-                Man man6 = new Man(manX, manY, 6);
-                map[manY][manX] = man6;
+//                Man man6 = new Man(manX, manY, 6);
+                this.type = 6;
+                map[manY][manX] = this;
                 break;
             default:
                 System.out.println("unknown direction in realMove " + d);

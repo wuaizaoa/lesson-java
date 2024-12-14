@@ -1,10 +1,12 @@
 package com.chinasoft.obj;
 
 import com.chinasoft.enumdef.Direction;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Data
 public class BoxGroup {
     List<Box> boxes = new ArrayList<>();   // 箱子组里面所有的箱子
     int count;
@@ -19,20 +21,20 @@ public class BoxGroup {
     public void init(Man man, Direction dr) {
         this.clear();
         this.direction = dr;
-//        Box box1 = man.getNextBox(dr);
-        /*boxes.add(box1);
+        Box box1 = man.getNextBox(dr);
+        boxes.add(box1);
         Box b = box1;
         while((b = b.getNextBox(direction)) != null) {
             boxes.add(b);
-        }*/
-        for (int i = 0; i < 20; i++){
+        }
+        /*for (int i = 0; i < 20; i++){
             for (int j = 0; j < 20; j++){
                 if (data.getMap()[j][i] instanceof Box) {
                     Box b = (Box) data.getMap()[j][i];
                     boxes.add(b);
                 }
             }
-        }
+        }*/
         count = boxes.size();
         System.out.println(this);
     }
