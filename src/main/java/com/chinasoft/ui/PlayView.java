@@ -5,6 +5,11 @@ import com.chinasoft.listener.ButtonMenu;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.BindException;
+import java.net.ServerSocket;
+import java.net.Socket;
 
 public class PlayView extends JFrame {
     // contentPane用于存放界面中的各种组件
@@ -110,6 +115,41 @@ public class PlayView extends JFrame {
 //        buttonPanel.add(exit_button);
 //        ButtonMenu.ExitButtonAdapter exitButtonAdapter = buttonMenu.new ExitButtonAdapter();
 //        exit_button.addMouseListener(exitButtonAdapter);
+
+        // 启动tcp的server的多线程
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                // 多线程的代码
+                ServerSocket ss = null;
+                try {
+                    System.out.println("server启动了");
+                    // 单人测试所以才使server端和client端在同一个端口上
+                    ss = new ServerSocket(10001);
+                    while (true) {
+                        Socket s = ss.accept();
+                        InputStream is = s.getInputStream();
+                        byte[] b = new byte[1024];
+                        int len = is.read(b);
+                        System.out.println(len);
+                        String str = new String(b, 0, len);
+                        System.out.println(str);
+                        JOptionPane.showMessageDialog(bgPanel, str);
+                        if ("exit".equals(str)) {
+                            System.out.println("server退出了");
+                            break;
+                        }
+                    }
+                } catch (BindException e) {
+                    System.out.println("端口被占用");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+
+
+            }
+
+        }).start();
 
     }
 

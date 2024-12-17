@@ -12,6 +12,7 @@ import com.chinasoft.obj.MapData;
 import com.chinasoft.enumdef.Direction;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import utils.CommUtils;
 
 /**
  * GamePanel 类继承自 JPanel，用于游戏界面的绘制和逻辑控制
@@ -186,6 +187,7 @@ public class GamePanel extends JPanel implements KeyListener {
                 // 如果玩家选择是
                 if (confirm == JOptionPane.YES_OPTION) {
                     // 进入下一关
+                    CommUtils.sendMessage("当前关" + this.getData().getLevel() );
                     nextLevel();
                 } else {
                     // 如果玩家选择否，不执行任何操作

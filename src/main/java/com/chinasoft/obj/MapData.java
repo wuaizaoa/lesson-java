@@ -2,13 +2,16 @@ package com.chinasoft.obj;
 
 import com.chinasoft.enumdef.Direction;
 import com.chinasoft.ui.GamePanel;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
-
+@Getter
+@Setter
 public class MapData {
     public final static int WIDTH = 20;
     public static final int MAX_LEVEL = 50;
@@ -24,13 +27,6 @@ public class MapData {
         man = getManFromMap();
     }
 
-    public int getLevel() {
-        return level;
-    }
-
-    public void setLevel(int level) {
-        this.level = level;
-    }
 
     public boolean initLevel(int L) {// 加载新关卡的地图
         level = L;
@@ -58,13 +54,6 @@ public class MapData {
         return true;
     }
 
-    public Object[][] getMap() {
-        return map;
-    }
-
-    public void setMap(Object[][] map) {
-        this.map = map;
-    }
 
     /**
      * 从地图中获取人的对象
@@ -97,13 +86,6 @@ public class MapData {
     }
 
 
-    public Man getMan() {
-        return man;
-    }
-
-    public void setMan(Man man) {
-        this.man = man;
-    }
 
     /**
      * 加载地图方法
@@ -394,12 +376,6 @@ public class MapData {
             return false;
         }
     }
-
-
-    public BoxGroup getGroup() {
-        return group;
-    }
-
 
 
 }

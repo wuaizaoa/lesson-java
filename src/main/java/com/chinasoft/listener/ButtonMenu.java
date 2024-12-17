@@ -12,6 +12,7 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
+import utils.CommUtils;
 
 public class ButtonMenu {
 
@@ -73,7 +74,7 @@ public class ButtonMenu {
         public void mouseClicked(MouseEvent e) {
             // 输出调试信息，表明用户希望进入下一关
             System.out.println("点击了下一关");
-
+            CommUtils.sendMessage("当前关" + bgPanel.getData().getLevel() );
             // 调用bgPanel的nextLevel方法尝试进入下一关
             boolean next = bgPanel.nextLevel();
 
